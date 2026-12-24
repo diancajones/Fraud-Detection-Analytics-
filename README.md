@@ -12,7 +12,7 @@ Develop a reproducible analytics workflow that identifies suspicious transaction
 
 ## Planned capabilities
 - Generate 50,000 synthetic financial transactions with 7,000 simulated fraud labels (14%) and 43,000 legitimate labels (86%).
-- Analyze ACH, wire and other banking activity using SQL and Python.
+- Analyze ACH, wire and other banking activity using MySQL; Python is used only for synthetic data preparation and import.
 - Detect unusual transaction patterns, possible duplicates and account activity anomalies.
 - Assign explainable risk scores and prioritize alerts for human review.
 - Document simulated investigations, control gaps and mitigation recommendations.
@@ -23,7 +23,7 @@ Develop a reproducible analytics workflow that identifies suspicious transaction
 | --- | --- | --- |
 | 1 | [Business requirements](docs/business-requirements.md), [technical design](docs/technical-design.md) | Complete |
 | 2 | [Generator](src/generate_data.py), [validator](src/validate_data.py), [data dictionary](data/data_dictionary.md), [data quality documentation](docs/data-quality-report.md) | Published; reproducible locally |
-| 3 | SQL analytics, Python detection engine and tests | Planned |
+| 3 | MySQL analytics, SQL detection engine and tests | Schema and reconciliation published; execution pending |
 | 4 | Risk register, investigation case and executive findings | Planned |
 | 5 | Dashboard, demonstration and interview preparation | Planned |
 
