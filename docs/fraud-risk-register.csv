@@ -1,0 +1,8 @@
+Risk_ID,Risk,Likelihood_1_to_5,Impact_1_to_5,Inherent_score,Recommended_control,Simulated_owner,Status
+R01,Unauthorized ACH or wire payment,4,5,20,Independent payment authorization and beneficiary verification,Fraud Operations,Proposed
+R02,Account takeover,4,5,20,Step-up authentication and device anomaly review,Information Security,Proposed
+R03,Duplicate payments,3,3,9,Duplicate payment review and reconciliation,Payment Operations,Proposed
+R04,Missed fraudulent transactions,4,5,20,Monitor recall and investigate detection gaps,Fraud Analytics,Proposed
+R05,Excessive false alerts,3,3,9,Monitor precision and review queue capacity,Fraud Operations,Proposed
+R06,Incomplete transaction evidence,3,4,12,Validate data and document evidence limitations,Data Governance,Proposed
+R07,Unverified MySQL implementation,3,4,12,Execute MySQL tests and reconcile reference results,Technology Risk,Open
