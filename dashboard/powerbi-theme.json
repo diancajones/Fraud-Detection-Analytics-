@@ -1,0 +1,14 @@
+{
+  "name": "Fraud Intelligence - Royal Blue",
+  "dataColors": [
+    "#2456BD",
+    "#101F3D",
+    "#6588D8",
+    "#B7C7E8",
+    "#DC2626",
+    "#64748B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#101F3D",
+  "tableAccent": "#2456BD"
+}
