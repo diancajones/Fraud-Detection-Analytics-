@@ -1,12 +1,12 @@
 # Technical design
 
 ## Architecture
-Synthetic generator → validation → SQLite database → SQL analysis and Python rules → alert queue → investigation and risk reporting → dashboard-ready CSV exports / Power BI.
+Synthetic generator → validation → MySQL database → SQL analysis and SQL detection rules → alert queue → investigation and risk reporting → dashboard-ready CSV exports / Power BI.
 
 ## Planned repository structure
 ```
 data/          # synthetic input and dictionary
-src/           # generator, validation and scoring
+src/           # synthetic generator, validation and import utilities
 sql/           # schema and analytical queries
 tests/         # reproducibility and rule tests
 outputs/       # generated alerts and aggregated metrics
@@ -32,7 +32,7 @@ Use configurable, documented heuristic rules for amount anomalies relative to hi
 - Dashboard filters: time, payment channel, risk tier and account segment.
 
 ## Tools
-Python, pandas, SQLite/SQL, GitHub, Power BI Desktop (optional visualization). A reproducible CSV export workflow will support review without Power BI.
+MySQL 8.0.16+, SQL, GitHub and Power BI Desktop (optional visualization). Python is used solely for synthetic data generation, validation and import. A reproducible CSV export workflow will support review without Power BI.
 
 ## Implementation status
-Design only. Dataset, executable scripts, tests, results and dashboard will be implemented in subsequent phases.
+Synthetic data scripts, MySQL schema, import utility and reconciliation queries are published. Live MySQL execution, detection rules, tests and dashboard remain pending.
