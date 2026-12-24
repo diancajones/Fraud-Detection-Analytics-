@@ -1,0 +1,4 @@
+method,scope,true_positives,false_positives,false_negatives,true_negatives,precision_pct,recall_pct,false_positive_rate_pct,flagged_exposure_usd
+Original rules local reference calculation,Full dataset,2716,158,4284,42842,94.50,38.80,0.37,9006205.13
+Original rules local reference calculation,Last 20 percent,544,27,861,8568,95.27,38.72,0.31,1498054.18
+Peer baseline local reference calculation,Reused last 20 percent,671,61,734,8534,91.67,47.76,0.71,
