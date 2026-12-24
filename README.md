@@ -4,6 +4,12 @@
 
 Author: Dianca Jones
 
+## Project demonstration
+
+**[Explore the interactive fraud dashboard](https://diancajones.github.io/Fraud-Detection-Analytics-/)** · **[Watch the narrated portfolio demonstration](Dianca_Jones_Fraud_Portfolio_Revised.mp4)**
+
+[Investigation case study](docs/fraud-investigation-case.md) · [Fraud risk register](docs/fraud-risk-register.csv) · [MySQL detection rules](sql/fraud_detection.sql)
+
 ## Professional experience alignment
 This simulation is informed by my experience at Bank of America as a Sr. Fraud & Detection Analyst (November 2012–June 2016), including transaction review, ACH and wire payments, commercial banking, fraud investigations, anomaly analysis, risk registers, control monitoring and leadership reporting. It is not a Bank of America internal system, commissioned project or representation of actual bank policies. All records will be synthetic.
 
@@ -23,9 +29,9 @@ Develop a reproducible analytics workflow that identifies suspicious transaction
 | --- | --- | --- |
 | 1 | [Business requirements](docs/business-requirements.md), [technical design](docs/technical-design.md) | Complete |
 | 2 | [Generator](src/generate_data.py), [validator](src/validate_data.py), [data dictionary](data/data_dictionary.md), [data quality documentation](docs/data-quality-report.md) | Published; reproducible locally |
-| 3 | MySQL analytics, SQL detection engine and tests | Schema and reconciliation published; execution pending |
-| 4 | Risk register, investigation case and executive findings | Planned |
-| 5 | Dashboard, demonstration and interview preparation | Planned |
+| 3 | [MySQL detection rules](sql/fraud_detection.sql), [preliminary performance analysis](docs/preliminary-detection-results.md) | Published; live MySQL verification pending |
+| 4 | [Risk register](docs/fraud-risk-register.csv), [investigation case](docs/fraud-investigation-case.md) | Published |
+| 5 | [Interactive dashboard](https://diancajones.github.io/Fraud-Detection-Analytics-/), [narrated demonstration](Dianca_Jones_Fraud_Portfolio_Revised.mp4) | Published |
 
 ## Reproduce the dataset
 
