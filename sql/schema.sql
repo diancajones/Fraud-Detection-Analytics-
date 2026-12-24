@@ -1,10 +1,29 @@
-PRAGMA foreign_keys = ON;
-CREATE TABLE accounts (
- account_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, account_segment TEXT NOT NULL CHECK(account_segment IN ('consumer','commercial')), open_date TEXT NOT NULL, home_country TEXT NOT NULL, device_id TEXT NOT NULL
-);
-CREATE TABLE transactions (
- transaction_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, account_id TEXT NOT NULL REFERENCES accounts(account_id), timestamp_utc TEXT NOT NULL, account_segment TEXT NOT NULL, channel TEXT NOT NULL CHECK(channel IN ('ACH','WIRE','DEBIT','CREDIT','ONLINE','OTHER')), amount_cents INTEGER NOT NULL CHECK(amount_cents > 0), beneficiary_id TEXT NOT NULL, home_country TEXT NOT NULL, country_code TEXT NOT NULL, device_id TEXT NOT NULL, transaction_status TEXT NOT NULL
-);
-CREATE INDEX idx_transactions_account_time ON transactions(account_id,timestamp_utc);
-CREATE INDEX idx_transactions_channel_time ON transactions(channel,timestamp_utc);
-CREATE INDEX idx_transactions_beneficiary ON transactions(account_id,beneficiary_id,timestamp_utc);
+-- MySQL 8.0.16+; dedicated synthetic portfolio database.
+CREATE DATABASE IF NOT EXISTS fraud_portfolio CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE fraud_portfolio;
+CREATE TABLE IF NOT EXISTS accounts (
+ account_id VARCHAR(20) PRIMARY KEY,
+ customer_id VARCHAR(20) NOT NULL,
+ account_segment ENUM('consumer','commercial') NOT NULL,
+ open_date DATE NOT NULL,
+ home_country CHAR(2) NOT NULL,
+ device_id VARCHAR(30) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS transactions (
+ transaction_id VARCHAR(20) PRIMARY KEY,
+ customer_id VARCHAR(20) NOT NULL,
+ account_id VARCHAR(20) NOT NULL,
+ timestamp_utc DATETIME NOT NULL,
+ account_segment ENUM('consumer','commercial') NOT NULL,
+ channel ENUM('ACH','WIRE','DEBIT','CREDIT','ONLINE','OTHER') NOT NULL,
+ amount_usd DECIMAL(16,2) NOT NULL CHECK (amount_usd > 0),
+ beneficiary_id VARCHAR(40) NOT NULL,
+ home_country CHAR(2) NOT NULL,
+ country_code CHAR(2) NOT NULL,
+ device_id VARCHAR(30) NOT NULL,
+ transaction_status VARCHAR(20) NOT NULL,
+ CONSTRAINT fk_transaction_account FOREIGN KEY (account_id) REFERENCES accounts(account_id),
+ INDEX idx_account_time (account_id,timestamp_utc),
+ INDEX idx_channel_time (channel,timestamp_utc),
+ INDEX idx_beneficiary_time (account_id,beneficiary_id,timestamp_utc)
+) ENGINE=InnoDB;
