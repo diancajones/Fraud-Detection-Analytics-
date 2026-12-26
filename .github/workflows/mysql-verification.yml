@@ -1,0 +1,56 @@
+name: MySQL portfolio verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mysql-verification.yml'
+permissions:
+  contents: read
+jobs:
+  mysql-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: local-lab-only
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate synthetic records
+        run: python3 src/generate_data.py
+      - name: Execute MySQL lab
+        env:
+          MYSQL_PWD: local-lab-only
+        run: |
+          set -euo pipefail
+          mysql -h 127.0.0.1 -uroot -e "SELECT VERSION() AS mysql_version, @@version_comment AS engine;"
+          mysql -h 127.0.0.1 -uroot < sql/schema.sql
+          python3 -m pip install mysql-connector-python
+          python3 - <<'PY'
+          import os,sys
+          sys.path.insert(0,'src')
+          import load_database as loader
+          os.environ['MYSQL_USER']='root'
+          os.environ['MYSQL_HOST']='127.0.0.1'
+          loader.getpass=lambda _:os.environ['MYSQL_PWD']
+          loader.load()
+          PY
+          mkdir -p evidence
+          mysql -h 127.0.0.1 -uroot fraud_portfolio -e "SELECT VERSION() AS mysql_version; SELECT COUNT(*) AS accounts FROM accounts; SELECT COUNT(*) AS transactions FROM transactions;" | tee evidence/counts.tsv
+          mysql -h 127.0.0.1 -uroot fraud_portfolio -e "SELECT transaction_id, account_id, channel, amount_usd FROM transactions WHERE channel IN ('ACH','WIRE') ORDER BY amount_usd DESC LIMIT 10;" | tee evidence/high_value.tsv
+          mysql -h 127.0.0.1 -uroot fraud_portfolio -e "SELECT account_id, channel, beneficiary_id, amount_usd, COUNT(*) AS occurrences FROM transactions GROUP BY account_id, channel, beneficiary_id, amount_usd HAVING COUNT(*) > 1 ORDER BY occurrences DESC, account_id LIMIT 10;" | tee evidence/duplicates.tsv
+          mysql -h 127.0.0.1 -uroot fraud_portfolio -e "SELECT channel, COUNT(*) AS transactions, SUM(amount_usd) AS total_amount FROM transactions GROUP BY channel ORDER BY channel;" | tee evidence/channels.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mysql-lab-evidence
+          path: evidence/
+          retention-days: 30
