@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/mysql-verification.yml'
+      - 'src/record_mysql_walkthrough.py'
 permissions:
   contents: read
 jobs:
@@ -59,6 +60,7 @@ jobs:
           ffmpeg -hide_banner -loglevel error -y -i evidence/mysql_walkthrough.webm -c:v libx264 -preset fast -crf 21 -pix_fmt yuv420p -movflags +faststart evidence/Dianca_Jones_Project_1_MySQL_Walkthrough.mp4
           rm -rf evidence/recording evidence/mysql_walkthrough.webm
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mysql-lab-evidence
           path: evidence/
