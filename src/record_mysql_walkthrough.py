@@ -76,8 +76,9 @@ with sync_playwright() as p:
     page.wait_for_function("document.getElementById('saved').textContent.includes('Saved')")
     page.wait_for_timeout(7000)
     video=page.video
-    ctx.close();browser.close()
+    ctx.close()
     video.save_as(str(OUT/"mysql_walkthrough.webm"))
+    browser.close()
 (OUT/"walkthrough_queries.json").write_text(json.dumps(results,indent=2))
 db.close()
 print("Recorded six actual MySQL queries and saved the simulated case.")
